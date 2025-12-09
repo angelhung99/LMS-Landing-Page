@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CenterHub - Quản lý Trung tâm Thông minh</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="asset/css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#8B5CF6',
+                            pink: '#EC4899',
+                            orange: '#F97316',
+                            dark: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* CSS tùy chỉnh nhỏ cho các hiệu ứng đặc biệt */
+        .text-gradient {
+            background: linear-gradient(to right, #8B5CF6, #EC4899, #F97316);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+        }
+        .bg-gradient-orange {
+            background: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+        }
+        /* Hiệu ứng nền mờ */
+        .blur-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-purple rounded-lg flex items-center justify-center text-white font-bold">C</div>
+                <span class="text-xl font-bold text-slate-800">CenterHub</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+                <a href="#" class="hover:text-brand-purple transition">Tính năng</a>
+                <a href="#" class="hover:text-brand-purple transition">Bảng giá</a>
+                <a href="#" class="hover:text-brand-purple transition">Tin tức</a>
+                <a href="#" class="hover:text-brand-purple transition">Liên hệ</a>
+            </div>
+
+            <div class="flex gap-4">
+                <button class="hidden md:block px-5 py-2 text-brand-purple font-semibold hover:bg-purple-50 rounded-full transition">Đăng nhập</button>
+                <button class="px-5 py-2 bg-gradient-brand text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">Dùng thử miễn phí</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="blur-blob bg-purple-400 w-96 h-96 top-0 left-0 rounded-full mix-blend-multiply"></div>
+        <div class="blur-blob bg-pink-400 w-96 h-96 top-0 right-0 rounded-full mix-blend-multiply"></div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <span class="inline-block py-1 px-3 rounded-full bg-purple-100 text-brand-purple text-sm font-semibold mb-4">CMS & APP Phụ huynh</span>
+                <h1 class="text-4xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                    Quản lý Trung tâm <br>
+                    <span class="text-gradient">Thông minh</span>
+                </h1>
+                <p class="text-lg text-slate-500 mb-8 leading-relaxed">
+                    Giải pháp quản lý tích hợp hoàn chỉnh giúp bạn điều hành trung tâm hiệu quả hơn. CMS quản trị mạnh mẽ cho nhân viên và Ứng dụng di động tiện lợi cho phụ huynh theo dõi con em.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button class="px-8 py-4 bg-gradient-brand text-white font-bold rounded-full shadow-lg shadow-purple-500/30 hover:shadow-xl transition transform hover:-translate-y-1">
+                        Bắt đầu ngay ->
+                    </button>
+                    <button class="px-8 py-4 bg-white text-slate-700 font-bold rounded-full shadow-md hover:shadow-lg border border-slate-100 transition flex items-center justify-center gap-2">
+                        <i class=""></i> Xem demo
+                    </button>
+                </div>
+                <div class="mt-8 flex items-center justify-center lg:justify-start gap-4 text-sm text-slate-500">
+                    <span><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> Miễn phí 30 ngày</span>
+                    <span><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> Cài đặt nhanh chóng</span>
+                    <span><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> Hỗ trợ 24/7</span>
+                </div>
+            </div>
+            <div class="flex justify-center lg:justify-end">
+                <div class="relative max-w-full lg:max-w-[800px] mx-auto mt-8 lg:mt-0" style="animation-duration: 3s;">
+                    <img src="c:\Users\Vu Cao Hung\Downloads\Quản lý app thông minh.png" alt="Container" class="w-full h-full">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-20 bg-white">
+        <div class="text-center mb-16">
+            <span class="bg-white-100 text-primary-500 px-4 py-1.5 rounded-full text-sm font-bold inline-block mb-3">Tính năng nổi bật</span>
+            <h2 class="text-brand-purple font-bold tracking-wide uppercase text-sm mb-2">Hệ thống 2 trong 1</h2>
+            <h3 class="text-3xl font-bold text-slate-900">Kết hợp CMS quản trị mạnh mẽ và Ứng dụng di động tiện lợi trong một nền tảng thống nhất</h3>
+        </div>
+
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <img src="c:\Users\Vu Cao Hung\OneDrive\Ứng dụng\Hình ảnh\Ảnh chụp màn hình\lịch học.png" alt="Web CMS" class="w-full h-full">
+                </div>
+                <div class="lg:w-1/2">
+                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">CRM Web</span>
+                    <h3 class="text-3xl font-bold text-slate-900 mb-4">CMS Quản trị Mạnh mẽ</h3>
+                    <p class="text-slate-500 mb-6">Hệ thống quản lý nội dung toàn diện với giao diện trực quan, giúp nhân viên điều hành mọi hoạt động của trung tâm một cách hiệu quả.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-white bg-blue-500 p-1 rounded-full text-xs mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Dashboard thời gian thực</h4>
+                                <p class="text-sm text-slate-500">Theo dõi toàn bộ hoạt động, thống kê chi tiết ngay lập tức</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-white bg-blue-500 p-1 rounded-full text-xs mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Quản lý người dùng</h4>
+                                <p class="text-sm text-slate-500">Phân quyền chi tiết, quản lý học viên, giáo viên dễ dàng</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-white bg-blue-500 p-1 rounded-full text-xs mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Tùy chỉnh linh hoạt</h4>
+                                <p class="text-sm text-slate-500">Điều chỉnh theo nhu cầu riêng của từng trung tâm</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="mt-8 text-blue-600 font-bold hover:underline">Tìm hiểu thêm về CMS &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">Cho phụ huynh</span>
+                    <h3 class="text-3xl font-bold text-slate-900 mb-4">APP Phụ huynh Tiện lợi</h3>
+                    <p class="text-slate-500 mb-6">Ứng dụng di động dành riêng cho phụ huynh, giúp theo dõi sát sao quá trình học tập và phát triển của con em mọi lúc, mọi nơi.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-500"><i class="fa-regular fa-bell"></i></div>
+                            <span class="text-slate-700 font-medium">Theo dõi học tập</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-500"><i class="fa-regular fa-image"></i></div>
+                            <span class="text-slate-700 font-medium">Thông báo real-time</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-500"><i class="fa-regular fa-comments"></i></div>
+                            <span class="text-slate-700 font-medium">Tương tác trực tiếp</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="w-full lg:w-7/12 px-4 mb-12 lg:mb-0 order-1 lg:order-2 mt-8 lg:mt-0">
+                    <div class="relative pl-0 lg:pl-5 pb-10 z-10">
+                    </div>
+                        <img src="c:\Users\Vu Cao Hung\OneDrive\Ứng dụng\Hình ảnh\Ảnh chụp màn hình\Screenshot 2025-12-09 093328.png" alt="Dashboard Icon" class="w-full h-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/20">
+                <div>
+                    <h3 class="text-4xl font-bold mb-1">500+</h3>
+                    <p class="text-white/80 text-sm">Trung tâm tin dùng</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-bold mb-1">50k+</h3>
+                    <p class="text-white/80 text-sm">Học viên đang học</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-bold mb-1">98%</h3>
+                    <p class="text-white/80 text-sm">Phụ huynh hài lòng</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-bold mb-1">24/7</h3>
+                    <p class="text-white/80 text-sm">Hỗ trợ khách hàng</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-orange-500 font-bold uppercase text-xs tracking-wider">Lợi ích</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">Tại sao chọn CenterHub?</h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Giải pháp toàn diện giúp tối ưu hóa quy trình quản lý và nâng cao hiệu suất làm việc</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group bg-teal-50 border border-teal-200 rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-xl hover:shadow-teal-100 transition duration-300">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl bg-gradient-to-br from-teal-400 to-teal-700 shadow-lg shadow-teal-500/30">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3 text-gray-800">Tăng hiệu suất</h5>
+                    <p class="text-sm text-gray-500 leading-relaxed">Tự động hóa quy trình, giảm thời gian xử lý công việc lên đến 60%</p>
+                </div>
+
+                <div class="group bg-purple-50 border border-purple-200 rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-100 transition duration-300">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl bg-gradient-to-br from-purple-400 to-purple-700 shadow-lg shadow-purple-500/30">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3 text-gray-800">Đồng bộ dữ liệu</h5>
+                    <p class="text-sm text-gray-500 leading-relaxed">Dữ liệu được đồng bộ tự động giữa CMS và APP trong thời gian thực</p>
+                </div>
+
+                <div class="group bg-pink-50 border border-pink-200 rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-xl hover:shadow-pink-100 transition duration-300">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl bg-gradient-to-br from-pink-400 to-pink-600 shadow-lg shadow-pink-500/30">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3 text-gray-800">Bảo mật cao</h5>
+                    <p class="text-sm text-gray-500 leading-relaxed">Mã hóa dữ liệu, phân quyền chi tiết, đảm bảo an toàn thông tin</p>
+                </div>
+
+                <div class="group bg-orange-50 border border-orange-200 rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-xl hover:shadow-orange-100 transition duration-300">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl bg-gradient-to-br from-orange-400 to-orange-600 shadow-lg shadow-orange-500/30">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3 text-gray-800">Báo cáo chi tiết</h5>
+                    <p class="text-sm text-gray-500 leading-relaxed">Thống kê, phân tích đa chiều giúp ra quyết định chính xác</p>
+                </div>
+ 
+                <div class="group bg-blue-50 border border-blue-200 rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-100 transition duration-300">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/30">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3 text-gray-800">Quản lý tập trung</h5>
+                    <p class="text-sm text-gray-500 leading-relaxed">Quản lý toàn bộ thành viên, hoạt động từ một nền tảng duy nhất</p>
+                </div>
+
+                <div class="group bg-fuchsia-50 border border-fuchsia-200 rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-xl hover:shadow-fuchsia-100 transition duration-300">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl bg-gradient-to-br from-fuchsia-400 to-fuchsia-600 shadow-lg shadow-fuchsia-500/30">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3 text-gray-800">Tùy chỉnh linh hoạt</h5>
+                    <p class="text-sm text-gray-500 leading-relaxed">Điều chỉnh hệ thống theo nhu cầu riêng của từng trung tâm</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Khách hàng nói gì về chúng tôi</h2>
+                <p class="text-gray-500">Hơn 500 trung tâm và 50,000+ phụ huynh đang tin dùng hệ thống</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Hệ thống quản lý rất tiện lợi, giúp trung tâm của tôi tiết kiệm được rất nhiều thời gian. Phụ huynh cũng rất hài lòng với APP!"</p>
+                    <div class="flex items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm">Trần Văn Hoàng</h4>
+                            <p class="text-xs text-slate-400">Giám đốc TT Anh Ngữ Sài Gòn</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Ứng dụng phụ huynh thiết kế rất đẹp và dễ dùng. Phụ huynh giờ không cần gọi điện hỏi thông tin nữa, mọi thứ đều có trên app."</p>
+                    <div class="flex items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm">Nguyễn Thị Lan</h4>
+                            <p class="text-xs text-slate-400">Quản lý TT Toán Tư Duy</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Tính năng báo cáo và thống kê rất chi tiết, giúp tôi đưa ra các quyết định kinh doanh chính xác hơn."</p>
+                    <div class="flex items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm">Phạm Minh Đức</h4>
+                            <p class="text-xs text-slate-400">Giám đốc TT Âm Nhạc Harmoni</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Tôi rất thích tính năng theo dõi học tập trên app. Giờ tôi có thể biết con học thế nào mọi lúc mọi nơi."</p>
+                    <div class="flex items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm">Lê Thu Hương</h4>
+                            <p class="text-xs text-slate-400">Phụ huynh học viên lớp 4A</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Chức năng chat với giáo viên rất tiện. Tôi có thể trao đổi về con bất cứ lúc nào mà không cần đến trường."</p>
+                    <div class="flex items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm">Hoàng Văn Minh</h4>
+                            <p class="text-xs text-slate-400">Phụ huynh học viên lớp 2B</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Đội ngũ hỗ trợ rất nhiệt tình. Setup xong trong 1 ngày và đã có thể sử dụng ngay. Rất hài lòng!"</p>
+                    <div class="flex items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm">Vũ Thị Thanh</h4>
+                            <p class="text-xs text-slate-400">Quản lý TT Kỹ Năng Sống</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+    <div class="container mx-auto px-6">
+        <div class="bg-pink-50/50 rounded-3xl p-8 shadow-xl shadow-pink-50/20">
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-pink-200/50">
+                
+                <div class="p-4 flex flex-col items-center justify-center">
+                    <span class="text-6xl font-extrabold text-gradient mb-2">4.9</span>
+                    <div class="flex text-3xl text-yellow-400 mb-3">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-slate-600 font-medium text-center">Đánh giá trung bình</p>
+                </div>
+
+                <div class="p-4 space-y-2">
+                    <div class="flex items-center text-sm">
+                        <span class="w-4 font-bold text-slate-700 mr-2">5</span>
+                        <i class="fa-solid fa-star text-yellow-400 mr-3"></i>
+                        <div class="bg-slate-200 h-3 flex-grow rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-purple-400 to-orange-400" style="width: 92%;"></div>
+                        </div>
+                        <span class="w-10 text-right font-bold text-slate-700 ml-4">92%</span>
+                    </div>
+                    
+                    <div class="flex items-center text-sm">
+                        <span class="w-4 font-bold text-slate-700 mr-2">4</span>
+                        <i class="fa-solid fa-star text-yellow-400 mr-3"></i>
+                        <div class="bg-slate-200 h-3 flex-grow rounded-full">
+                            <div class="bg-red-400 h-full rounded-full" style="width: 6%;"></div>
+                        </div>
+                        <span class="w-10 text-right font-bold text-slate-700 ml-4">6%</span>
+                    </div>
+
+                    <div class="flex items-center text-sm">
+                        <span class="w-4 font-bold text-slate-700 mr-2">3</span>
+                        <i class="fa-solid fa-star text-yellow-400 mr-3"></i>
+                        <div class="bg-slate-200 h-3 flex-grow rounded-full">
+                            <div class="bg-red-400 h-full rounded-full" style="width: 1.5%;"></div>
+                        </div>
+                        <span class="w-10 text-right font-bold text-slate-700 ml-4">1.5%</span>
+                    </div>
+                    
+                    <div class="flex items-center text-sm">
+                        <span class="w-4 font-bold text-slate-700 mr-2">2</span>
+                        <i class="fa-solid fa-star text-yellow-400 mr-3"></i>
+                        <div class="bg-slate-200 h-3 flex-grow rounded-full">
+                            <div class="bg-red-400 h-full rounded-full" style="width: 0.3%;"></div>
+                        </div>
+                        <span class="w-10 text-right font-bold text-slate-700 ml-4">0.3%</span>
+                    </div>
+                    
+                    <div class="flex items-center text-sm">
+                        <span class="w-4 font-bold text-slate-700 mr-2">1</span>
+                        <i class="fa-solid fa-star text-yellow-400 mr-3"></i>
+                        <div class="bg-slate-200 h-3 flex-grow rounded-full">
+                            <div class="bg-red-400 h-full rounded-full" style="width: 0.2%;"></div>
+                        </div>
+                        <span class="w-10 text-right font-bold text-slate-700 ml-4">0.2%</span>
+                    </div>
+                </div>
+
+                <div class="p-4 flex flex-col items-center justify-center">
+                    <span class="text-5xl font-extrabold text-gradient mb-3">3,200+</span>
+                    <p class="text-slate-600 font-medium text-center">Đánh giá từ người dùng</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-xs font-bold">Bảng giá</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-4">Chọn gói phù hợp với bạn</h2>
+                <p class="text-slate-600 font-medium text-center">Linh hoạt theo quy mô, không ràng buộc dài hạn</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
+                <div class="p-8 rounded-2xl border border-slate-200 bg-white hover:border-purple-300 transition">
+                    <h3 class="text-lg font-bold text-slate-500">Cơ bản</h3>
+                    <p class="text-gray-500 text-sm mb-6">Phù hợp cho trung tâm nhỏ</p>
+                    <div class="my-4">
+                        <span class="text-4xl font-bold text-slate-800">1.990.000đ</span>
+                        <span class="text-slate-400">/tháng</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Tối đa 50 người dùng</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> CMS quản trị cơ bản</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> App Mobile IOS & Android</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> 10GB lưu trữ</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Hỗ trợ email</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-purple-200 text-brand-purple font-bold hover:bg-purple-50 transition">Chọn gói</button>
+                </div>
+
+                <div class="p-8 rounded-2xl border-2 border-brand-purple bg-white shadow-2xl relative transform scale-105 z-10">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-brand text-white px-4 py-1 rounded-full text-xs font-bold">Phổ biến nhất</div>
+                    <h3 class="text-lg font-bold text-brand-purple">Chuyên nghiệp</h3>
+                    <p class="text-gray-500 text-sm mb-6">Phù hợp cho trung tâm vừa</p>
+                    <div class="my-4">
+                        <span class="text-5xl font-bold text-slate-900">3.990.000đ</span>
+                        <span class="text-slate-400">/tháng</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Tối đa 200 người dùng</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> CMS đầy đủ tính năng</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> App Mobile IOS & Android</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> 50GB lưu trữ</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Báo cáo & phân tích nâng cao</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Hỗ trợ ưu tiên 24/7</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl bg-gradient-brand text-white font-bold shadow-lg hover:opacity-90 transition">Đăng ký ngay</button>
+                </div>
+
+                <div class="p-8 rounded-2xl border border-slate-200 bg-white hover:border-purple-300 transition">
+                    <h3 class="text-lg font-bold text-slate-500">Nâng cao</h3>
+                    <p class="text-gray-500 text-sm mb-6">Cho trung tâm lớn</p>
+                    <div class="my-4">
+                        <span class="text-4xl font-bold text-slate-800">Liên hệ</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Không giới hạn người dùng</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> CMS tùy chỉnh toàn diện</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> App Mobile White Label</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Lưu trữ không giới hạn</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> API tích hợp</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500"></i> Quản lý tài khoản riêng</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-purple-200 text-brand-purple font-bold hover:bg-purple-50 transition">Liên hệ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-10">
+                <span class="text-cyan-500 font-bold uppercase text-xs">Câu hỏi thường gặp</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">Giải đáp thắc mắc của bạn</h2>
+                <p class="text-gray-500">Những câu hỏi phổ biến về hệ thống CenterHub</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item group bg-white border border-purple-200 rounded-2xl overflow-hidden transition-all duration-300" onclick="toggleFaq(this)">
+                    <button class="w-full flex items-center justify-between p-3 text-left focus:outline-none">
+                        <span class="font-bold text-primary-500 text-md">Hệ thống CenterHub có phù hợp với trung tâm nhỏ không?</span>
+                        <div class="w-8 h-8 rounded-lg bg-primary-500 text-white flex items-center justify-center flex-shrink-0 transition-colors">
+                            <i class="fas fa-minus icon-active"></i>
+                            <i class="fas fa-plus icon-inactive hidden"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content px-6 pb-6 block">
+                        <p class="text-gray-500 leading-relaxed text-sm">
+                            Hoàn toàn phù hợp! CenterHub được thiết kế linh hoạt cho mọi quy mô từ trung tâm nhỏ đến lớn. Gói Cơ bản với giá 1.990.000đ/tháng hỗ trợ tối đa 50 người dùng, rất phù hợp cho các trung tâm mới khởi nghiệp hoặc có quy mô nhỏ.
+                        </p>
+                    </div>
+                </div>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Tôi có thể dùng thử miễn phí không?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Mất bao lâu để triển khai hệ thống?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        App phụ huynh có trên cả IOS và Android không?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Dữ liệu của tôi có được bảo mật không?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Tôi có thể thay đổi gói dịch vụ sau này không?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Có hỗ trợ đào tạo sử dụng hệ thống không?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Tôi có thể xuất dữ liệu ra khỏi hệ thống không?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Có thể tích hợp với các hệ thống khác không?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+                <details class="bg-white p-4 rounded-xl shadow-sm group">
+                    <summary class="list-none flex justify-between items-center font-bold text-slate-700 cursor-pointer">
+                        Làm sao để liên hệ hỗ trợ khi gặp vấn đề?
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                    </summary>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-white/80 rounded-3xl p-10 lg:p-16 text-center shadow-lg shadow-purple-500/10 border border-slate-100">
+            
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">Vẫn còn thắc mắc?</h2>
+            
+            <p class="text-slate-600 mb-8 max-w-lg mx-auto">
+                Đội ngũ chúng tôi sẵn sàng giải đáp mọi câu hỏi của bạn
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#" class="px-8 py-3.5 rounded-xl bg-gradient-brand text-white font-bold shadow-md hover:shadow-xl transition transform hover:-translate-y-0.5">
+                    Đặt lịch tư vấn
+                </a>
+                
+                <a href="#" class="px-8 py-3.5 rounded-xl border-2 border-brand-purple text-brand-purple font-bold hover:bg-purple-50 transition">
+                    Liên hệ ngay
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="py-20 bg-slate-50">
+    <div class="container mx-auto px-6 max-w-6xl">
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-2 text-brand-purple font-medium text-sm mb-4">
+                <i class="fa-solid fa-link"></i> Liên hệ với chúng tôi
+            </div>
+            <h2 class="text-4xl font-extrabold text-slate-800 leading-tight">
+                Bắt đầu hành trình <span class="text-gradient">chuyển đổi số</span>
+            </h2>
+            <p class="text-slate-600 mt-3">
+                Để lại thông tin, đội ngũ chúng tôi sẽ liên hệ tư vấn trong 24 giờ
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
+                <h3 class="text-xl font-bold text-slate-800 mb-6">Gửi yêu cầu tư vấn</h3>
+                <form class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Họ và tên*</label>
+                            <input type="text" id="name" value="Nguyễn Văn A" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-300" required>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Số điện thoại*</label>
+                            <input type="tel" id="phone" value="0912 545 678" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-300" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email*</label>
+                            <input type="email" id="email" value="email@example.com" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-300" required>
+                        </div>
+                        <div>
+                            <label for="center" class="block text-sm font-medium text-slate-700 mb-1">Tên trung tâm</label>
+                            <input type="text" id="center" value="Trung Tâm Anh ngữ ABC" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-300">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="size" class="block text-sm font-medium text-slate-700 mb-1">Quy mô học viên</label>
+                        <select id="size" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-300">
+                            <option>50-100 học viên</option>
+                            <option>100-300 học viên</option>
+                            <option>300+ học viên</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Thông tin</label>
+                        <textarea id="message" rows="4" placeholder="Cho chúng tôi biết thêm về nhu cầu của bạn..." class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-300"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition mt-4">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Đặt lịch tư vấn
+                    </button>
+                    
+                    <p class="text-xs text-slate-500 pt-2 text-center">
+                        Bằng việc gửi form, bạn đồng ý với điều khoản sử dụng và chính sách bảo mật của chúng tôi.
+                    </p>
+                </form>
+            </div>
+
+            <div class="space-y-4">
+                
+                <div class="p-6 rounded-2xl bg-purple-100/50 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-purple-300/60 flex items-center justify-center text-purple-700 text-xl shrink-0">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 flex items-center gap-2">Hotline hỗ trợ <span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full"></span></h4>
+                        <p class="text-xl font-extrabold text-700 my-1">Gọi ngay để được tư vấn miễn phí</p>
+                        <p class="text-xl font-extrabold text-purple-700 my-1">1900 XXXX</p>
+                        <p class="text-sm text-slate-600">Thứ 2 - Thứ 7: 8:00 - 20:00</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-pink-100/50 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-pink-300/60 flex items-center justify-center text-pink-700 text-xl shrink-0">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Email cho chúng tôi</h4>
+                        <p class="text-sm text-pink-700 font-medium my-1">support@centerhub.vn</p>
+                        <p class="text-sm text-slate-600">Phản hồi trong vòng 24h</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cyan-100/50 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-cyan-300/60 flex items-center justify-center text-cyan-700 text-xl shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Văn phòng</h4>
+                        <p class="text-sm text-cyan-700 font-medium my-1">Tòa nhà Starttower</p>
+                        <p class="text-sm text-slate-600">Dương Đình Nghệ, Yên Hòa, Cầu Giấy, Hà Nội, Việt Nam</p>
+                    </div>
+                </div>
+                
+                <div class="p-6 rounded-2xl bg-orange-100/50">
+                    <h4 class="font-bold text-slate-800 mb-4">Tại sao nên liên hệ ngay?</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check-circle text-purple-500 mt-1 shrink-0"></i> 
+                            Tư vấn miễn phí không ràng buộc
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check-circle text-purple-500 mt-1 shrink-0"></i> 
+                            Demo trực tiếp 1-1 qua video call
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check-circle text-purple-500 mt-1 shrink-0"></i> 
+                            Báo giá chi tiết theo quy mô
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check-circle text-purple-500 mt-1 shrink-0"></i> 
+                            Hỗ trợ setup trong 24 giờ
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" 
+             alt="Background Team" 
+             class="w-full h-full object-cover">
+             
+        <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-orange-400 opacity-90 mix-blend-multiply"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-6 text-center">
+        
+        <p class="text-white/90 font-medium text-lg mb-3 tracking-wide animate-fade-in-up">
+            Sẵn sàng trải nghiệm?
+        </p>
+        
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-10 leading-tight drop-shadow-md">
+            Bắt đầu dùng thử miễn phí 30 ngày
+        </h2>
+        
+        <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+            
+            <button class="px-8 py-3.5 bg-white text-purple-700 font-bold rounded-full shadow-lg hover:shadow-2xl hover:bg-gray-50 transition transform hover:-translate-y-1 min-w-[200px]">
+                Dùng thử miễn phí
+            </button>
+            
+            <button class="px-8 py-3.5 border-2 border-white text-white font-bold rounded-full hover:bg-white/20 transition backdrop-blur-sm min-w-[200px]">
+                Đặt lịch demo
+            </button>
+            
+        </div>
+    </div>
+</section>
+
+    <footer class="bg-brand-dark text-slate-400 py-16">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-brand-purple rounded-lg flex items-center justify-center text-white font-bold">C</div>
+                    <span class="text-xl font-bold text-white">CenterHub</span>
+                </div>
+                <p class="text-sm mb-6">Giải pháp quản lý trung tâm thông minh, hiện đại và toàn diện</p>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6">Kết nối với chúng tôi</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Email: contact@vnnet.com.vn</a></li>
+                    <li><a href="#" class="hover:text-white transition">Liên hệ: 077 88 99 000</a></li>
+                    <li><a href="#" class="hover:text-white transition">Địa chỉ ĐKDN: Startower, Dương Đình Nghệ, Yên Hòa, Cầu Giấy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Sản phẩm</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-white transition">CMS quản trị</a></li>
+                    <li><a href="#" class="hover:text-white transition">Ứng dụng Mobile</a></li>
+                    <li><a href="#" class="hover:text-white transition">Tính năng</a></li>
+                    <li><a href="#" class="hover:text-white transition">Bảng giá</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Website</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Trang chủ</a></li>
+                    <li><a href="#" class="hover:text-white transition">Tính năng</a></li>
+                    <li><a href="#" class="hover:text-white transition">Lợi ích</a></li>
+                    <li><a href="#" class="hover:text-white transition">Bảng giá</a></li>
+                    <li><a href="#" class="hover:text-white transition">Liên hệ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 pt-8 mt-8 border-t border-slate-800 text-center text-xs">
+            &copy; 2025 CenterHub. Tất cả quyền được bảo lưu.
+        </div>
+    </footer>
+
+</body>
+</html>
